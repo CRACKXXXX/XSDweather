@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<root xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="../schema/schema.xsd">
+    <origen>
+        <productor>Agencia Estatal de Meteorología - AEMET. Gobierno de España</productor>
+        <web>https://www.aemet.es</web>
+        <language>es</language>
+        <copyright>© AEMET. Autorizado el uso de la información y su reproducción citando a AEMET como autora de la misma.</copyright>
+    </origen>
+    <nombre>Madrid</nombre>
+    <provincia>Madrid</provincia>
+    <prediccion>
+        <dia fecha="2024-01-20">
+            <prob_precipitacion>0</prob_precipitacion>
+            <cielo descripcion="Despejado">11</cielo>
+            <temperatura>
+                <maxima>15</maxima>
+                <minima>4</minima>
+            </temperatura>
+            <viento>
+                <direccion>NE</direccion>
+                <velocidad>10</velocidad>
+            </viento>
+        </dia>
+        <dia fecha="2024-01-21">
+            <prob_precipitacion>10</prob_precipitacion>
+            <cielo descripcion="Poco nuboso">12</cielo>
+            <temperatura>
+                <maxima>14</maxima>
+                <minima>5</minima>
+            </temperatura>
+            <viento>
+                <direccion>N</direccion>
+                <velocidad>15</velocidad>
+            </viento>
+        </dia>
+    </prediccion>
+</root>

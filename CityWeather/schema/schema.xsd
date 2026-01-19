@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+    <xs:element name="root" type="AemetRootType">
+        <xs:annotation>
+            <xs:documentation>Root element for OpenData (AEMET) XML files.</xs:documentation>
+        </xs:annotation>
+    </xs:element>
+
+    <xs:element name="AppData" type="AppDataType">
+        <xs:annotation>
+            <xs:documentation>Root element for CityWeather App Data XML files.</xs:documentation>
+        </xs:annotation>
+    </xs:element>
+
+    <xs:complexType name="AemetRootType">
+        <xs:sequence>
+            <xs:element name="origen" type="OrigenType"/>
+            <xs:element name="nombre" type="xs:string"/>
+            <xs:element name="provincia" type="xs:string"/>
+            <xs:element name="prediccion" type="PrediccionType"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="OrigenType">
+        <xs:sequence>
+            <xs:element name="productor" type="xs:string"/>
+            <xs:element name="web" type="xs:anyURI"/>
+            <xs:element name="language" type="xs:string"/>
+            <xs:element name="copyright" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="PrediccionType">
+        <xs:sequence>
+            <xs:element name="dia" type="DiaType" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="DiaType">
+        <xs:sequence>
+            <xs:element name="prob_precipitacion" type="PercentageType"/>
+            <xs:element name="cielo" type="CieloType"/>
+            <xs:element name="temperatura" type="TemperaturaType"/>
+            <xs:element name="viento" type="VientoType"/>
+        </xs:sequence>
+        <xs:attribute name="fecha" type="xs:date" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="CieloType">
+        <xs:simpleContent>
+            <xs:extension base="xs:integer">
+                <xs:attribute name="descripcion" type="xs:string" use="required"/>
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+
+    <xs:complexType name="TemperaturaType">
+        <xs:sequence>
+            <xs:element name="maxima" type="xs:integer"/>
+            <xs:element name="minima" type="xs:integer"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="VientoType">
+        <xs:sequence>
+            <xs:element name="direccion" type="xs:string"/>
+            <xs:element name="velocidad" type="xs:integer"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="AppDataType">
+        <xs:sequence>
+            <xs:element name="UserReport" type="UserReportType" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="UserReportType">
+        <xs:sequence>
+            <xs:element name="Timestamp" type="xs:dateTime"/>
+            <xs:element name="User" type="xs:string"/>
+            <xs:element name="Location" type="LocationType"/>
+            <xs:element name="Observation" type="ObservationType"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:ID" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="LocationType">
+        <xs:sequence>
+            <xs:element name="City" type="xs:string"/>
+            <xs:element name="Coordinates" type="CoordinatesType"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="ObservationType">
+        <xs:sequence>
+            <xs:element name="Temperature" type="xs:decimal"/>
+            <xs:element name="Condition" type="xs:string"/>
+            <xs:element name="Humidity" type="PercentageType"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:simpleType name="PercentageType">
+        <xs:restriction base="xs:integer">
+            <xs:minInclusive value="0"/>
+            <xs:maxInclusive value="100"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="CoordinatesType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="-?\d+(\.\d+)?,-?\d+(\.\d+)?"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+</xs:schema>
